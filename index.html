@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday🥳</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Poppins", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ffd2f4, #2a103f 40%, #050313 85%);
+      color: #ffffff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 850px;
+      padding: 18px;
+    }
+
+    .card {
+      background: rgba(9, 5, 25, 0.9);
+      border-radius: 24px;
+      padding: 26px 20px 30px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.6),
+        0 0 40px rgba(255, 130, 200, 0.25);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.3rem);
+      margin-bottom: 6px;
+    }
+
+    p {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: #f9e8ff;
+      margin-top: 6px;
+    }
+
+    .highlight {
+      color: #ff9dd6;
+      font-weight: 500;
+    }
+
+    .step-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #ffd5ff;
+      opacity: 0.9;
+      margin-bottom: 10px;
+    }
+
+    .buttons {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .btn-main {
+      background: linear-gradient(135deg, #ff5fa2, #ffb663);
+      color: #1a061f;
+      box-shadow: 0 12px 28px rgba(255, 114, 186, 0.55);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #ffe7ff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    .hint {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #ffe4ff;
+      opacity: 0.9;
+    }
+
+    /* Steps handling */
+    .step {
+      display: none;
+      animation: fadeIn 0.6s ease forwards;
+    }
+    .step.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Lights off / on effect */
+    .lights-off {
+      background: #050313;
+      transition: background 0.6s ease;
+    }
+    .lights-on {
+      background: radial-gradient(circle at top, #ffe1f9, #34124b 45%, #050313 90%);
+      transition: background 0.6s ease;
+    }
+
+    /* Simple balloons */
+    .balloon-area {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .balloon {
+      position: absolute;
+      width: 42px;
+      height: 56px;
+      border-radius: 45% 45% 45% 45%;
+      background: radial-gradient(circle at 30% 25%, #fff, #ff7ab5);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+      animation: rise 6s linear forwards;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -40px;
+      width: 2px;
+      height: 40px;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    @keyframes rise {
+      0%   { transform: translateY(40px); opacity: 0; }
+      15%  { opacity: 1; }
+      100% { transform: translateY(-120px); opacity: 0; }
+    }
+
+    /* Tiny glowing dots */
+    .dot {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      animation: float 12s linear infinite;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(0); opacity: 0; }
+      10%  { opacity: 0.6; }
+      100% { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    /* Bottom message */
+    .footer {
+      position: fixed;
+      left: 0;
+      bottom: 8px;
+      width: 100%;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #ffe4ff;
+      pointer-events: none;
+    }
+
+    @media (max-width: 640px) {
+      .card { padding: 22px 16px 26px; }
+      h1 { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body class="lights-off">
+  <div class="container">
+    <div class="card">
+      <div id="balloonArea" class="balloon-area"></div>
+
+      <!-- STEP 1: It's your special day -->
+      <div id="step1" class="step active">
+        <div class="step-label">A tiny beginning</div>
+        <h1>It’s your special day 🎂</h1>
+        <p>
+          08 December belongs to <span class="highlight">you</span>.  
+          Before anything else, this little page just wants to say one thing.
+        </p>
+        <p class="highlight" style="margin-top: 10px;">
+          Happy Birthday, Tanisha!
+        </p>
+        <p class="hint">Scroll is not needed. Just follow the buttons one by one.</p>
+        <div class="buttons">
+          <button class="btn-main" onclick="goToStep(2)">Next!</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: I made something for you -->
+      <div id="step2" class="step">
+        <div class="step-label">A small surprise!</div>
+        <h1>So… I made something for you 💫</h1>
+        <p>
+          It’s simple, small and made with a lot of care.  
+          Just a tiny space on the internet dedicated only to you.
+        </p>
+        <div class="buttons">
+          <button class="btn-main" onclick="goToStep(3)">Next!</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Do you wanna see? YES / NO -->
+      <div id="step3" class="step">
+        <div class="step-label">Your choice</div>
+        <h1>Do you want to see what I made?</h1>
+        <p>
+          You get to choose. No pressure at all.  
+          But there is a small surprise waiting on the other side.
+        </p>
+        <div class="buttons">
+          <button class="btn-main" onclick="goToStep(4)">Yes, show me!!!</button>
+          <button class="btn-ghost" onclick="showNoMessage()">Maybe later😟</button>
+        </div>
+        <p id="noMessage" class="hint" style="display:none;">
+          Okay, no problem. This page will stay here whenever you feel like opening it.
+        </p>
+      </div>
+
+      <!-- STEP 4: Have a look on it -->
+      <div id="step4" class="step">
+        <div class="step-label">The reveal</div>
+        <h1>Here it is, just for you 🌷</h1>
+        <p>
+          Nothing too grand, just a small way to say that  
+          <span class="highlight">you are really special</span> and today matters a lot.
+        </p>
+        <div class="buttons">
+          <button class="btn-main" onclick="goToStep(5)">Lights on</button>
+        </div>
+      </div>
+
+      <!-- STEP 5: Lights on -->
+      <div id="step5" class="step">
+        <div class="step-label">Lights up!</div>
+        <h1>Lights on ✨</h1>
+        <p>
+          Let’s make this space a little brighter, just like you make every place you walk into feel lighter.
+        </p>
+        <div class="buttons">
+          <button class="btn-main" onclick="turnLightsOn()">Turn on the lights!!</button>
+        </div>
+      </div>
+
+      <!-- STEP 7 (now next after lights): Decorate -->
+      <div id="step7" class="step">
+        <div class="step-label">Little decorations</div>
+        <h1>Let’s decorate this moment 🎀</h1>
+        <p>
+          Imagine the room getting filled with soft lights, little sparkles and all your favorite colours.
+        </p>
+        <div class="buttons">
+          <button class="btn-main" onclick="decorate()">Decorate the room!</button>
+        </div>
+      </div>
+
+      <!-- STEP 8: Fly balloons -->
+      <div id="step8" class="step">
+        <div class="step-label">A few balloons</div>
+        <h1>Balloons for you 🎈</h1>
+        <p>
+          What is a birthday without balloons?  
+          Let’s send a few of them up in the air for you.
+        </p>
+        <div class="buttons">
+          <button class="btn-main" onclick="releaseBalloons()">Fly balloons!</button>
+        </div>
+      </div>
+
+      <!-- STEP 9: Final wish -->
+      <div id="step9" class="step">
+        <div class="step-label">For you, always!</div>
+        <h1>My wish for you 💖</h1>
+        <p>
+          May this year be gentle with your heart and kind to your dreams.  
+          May you find people, places and moments that feel like home.
+        </p>
+        <p style="margin-top: 10px;">
+          <span class="highlight">Happy Birthday, Tanisha.</span>  
+          You deserve all the good things that are quietly on their way to you😉
+        </p>
+        <p class="hint">You can come back to this page any time you want a small reminder that you matter.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom fixed message -->
+  <div class="footer">
+    -Made with ❤️ by Archisman!
+  </div>
+
+  <script>
+    const steps = document.querySelectorAll(".step");
+
+    function goToStep(n) {
+      steps.forEach(step => step.classList.remove("active"));
+      const next = document.getElementById("step" + n);
+      if (next) next.classList.add("active");
+    }
+
+    function showNoMessage() {
+      const noMsg = document.getElementById("noMessage");
+      noMsg.style.display = "block";
+    }
+
+    function turnLightsOn() {
+      document.body.classList.remove("lights-off");
+      document.body.classList.add("lights-on");
+      goToStep(7);
+    }
+
+    function decorate() {
+      const card = document.querySelector(".card");
+      for (let i = 0; i < 22; i++) {
+        const dot = document.createElement("div");
+        dot.className = "dot";
+        const size = 2 + Math.random() * 4;
+        dot.style.width = size + "px";
+        dot.style.height = size + "px";
+        dot.style.left = Math.random() * 100 + "%";
+        dot.style.bottom = "-12vh";
+        dot.style.animationDuration = 8 + Math.random() * 6 + "s";
+        dot.style.opacity = 0.3 + Math.random() * 0.4;
+        card.appendChild(dot);
+        setTimeout(() => dot.remove(), 14000);
+      }
+      goToStep(8);
+    }
+
+    function releaseBalloons() {
+      const area = document.getElementById("balloonArea");
+      for (let i = 0; i < 8; i++) {
+        const b = document.createElement("div");
+        b.className = "balloon";
+        b.style.left = 5 + Math.random() * 90 + "%";
+        b.style.bottom = "-40px";
+        const colors = [
+          "radial-gradient(circle at 30% 25%, #fff, #ff7ab5)",
+          "radial-gradient(circle at 30% 25%, #fff, #ffcc70)",
+          "radial-gradient(circle at 30% 25%, #fff, #9b8cff)"
+        ];
+        b.style.background = colors[i % colors.length];
+        b.style.animationDuration = 5 + Math.random() * 3 + "s";
+        area.appendChild(b);
+        setTimeout(() => b.remove(), 7000);
+      }
+      goToStep(9);
+    }
+  </script>
+</body>
+</html>
